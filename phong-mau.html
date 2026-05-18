@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>[TÊN PHÒNG] - Thông tin 5S</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Be+Vietnam+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0f1419;
+    --paper: #f4f1ea;
+    --accent: #c8362f;
+    --accent-soft: #e8b4a8;
+    --line: #1a1f2e;
+    --muted: #6b6358;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Be Vietnam Pro', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    min-height: 100vh;
+    padding: 1.5rem 1rem 4rem;
+  }
+  .container { max-width: 900px; margin: 0 auto; }
+
+  .back {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    text-decoration: none;
+    color: var(--muted);
+    font-size: 0.85rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    transition: color 0.2s;
+  }
+  .back:hover { color: var(--accent); }
+
+  header {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 2rem 1.75rem;
+    border-radius: 4px;
+    margin-bottom: 1.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+  header::after {
+    content: '5S';
+    position: absolute;
+    right: -10px;
+    bottom: -30px;
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: 10rem;
+    font-weight: 800;
+    color: rgba(255,255,255,0.06);
+    line-height: 1;
+  }
+  .label {
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent-soft);
+    margin-bottom: 0.5rem;
+  }
+  .room-title {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: clamp(2.5rem, 8vw, 4.5rem);
+    font-weight: 800;
+    line-height: 0.95;
+    letter-spacing: -0.04em;
+  }
+  .room-location {
+    margin-top: 0.75rem;
+    font-size: 1rem;
+    opacity: 0.85;
+  }
+
+  .section {
+    background: white;
+    border: 1.5px solid var(--line);
+    border-radius: 4px;
+    padding: 1.5rem;
+    margin-bottom: 1rem;
+  }
+  .section-title {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 800;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid var(--accent);
+    display: inline-block;
+  }
+
+  .teacher-card {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    flex-wrap: wrap;
+  }
+  .avatar {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: 1.75rem;
+    font-weight: 800;
+    flex-shrink: 0;
+  }
+  .teacher-info h2 {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  .teacher-info .role {
+    font-size: 0.9rem;
+    color: var(--muted);
+    margin-top: 0.2rem;
+  }
+  .teacher-info .contact {
+    font-size: 0.9rem;
+    margin-top: 0.4rem;
+  }
+
+  .equipment-table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  .equipment-table th, .equipment-table td {
+    padding: 0.75rem 0.5rem;
+    text-align: left;
+    border-bottom: 1px solid rgba(15,20,25,0.1);
+    font-size: 0.95rem;
+  }
+  .equipment-table th {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    font-weight: 600;
+  }
+  .equipment-table td.qty {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-weight: 800;
+    color: var(--accent);
+    text-align: right;
+    width: 80px;
+  }
+  .equipment-table td.status {
+    text-align: center;
+    width: 100px;
+  }
+  .badge {
+    display: inline-block;
+    padding: 0.2rem 0.6rem;
+    border-radius: 99px;
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+  .badge.ok { background: #d4e4d0; color: #2d5a1f; }
+  .badge.warn { background: #f4e0a8; color: #6b4f10; }
+  .badge.bad { background: #f4c8c4; color: #7a1f1a; }
+
+  .total-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 2px solid var(--ink);
+  }
+  .total-row span:first-child {
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+  }
+  .total-row .total-num {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--accent);
+    line-height: 1;
+  }
+
+  .layout-svg {
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    background: #faf7f0;
+    border: 1px dashed var(--muted);
+    border-radius: 4px;
+    margin-top: 0.5rem;
+  }
+  .layout-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 1rem;
+    font-size: 0.85rem;
+  }
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .legend-box {
+    width: 18px;
+    height: 18px;
+    border: 1.5px solid var(--ink);
+    border-radius: 2px;
+  }
+
+  .update-note {
+    text-align: center;
+    margin-top: 2rem;
+    font-size: 0.8rem;
+    color: var(--muted);
+    letter-spacing: 0.05em;
+  }
+
+  @media (max-width: 480px) {
+    .section { padding: 1.25rem 1rem; }
+    .equipment-table { font-size: 0.85rem; }
+    .equipment-table th, .equipment-table td { padding: 0.6rem 0.3rem; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <a class="back" href="index.html">← Quay về danh sách</a>
+
+  <header>
+    <div class="label">Phòng học · 5S</div>
+    <h1 class="room-title">[A101]</h1>
+    <div class="room-location">[Tầng 1 – Khu A] · [Khoa/Bộ môn: ...]</div>
+  </header>
+
+  <!-- GIẢNG VIÊN PHỤ TRÁCH -->
+  <div class="section">
+    <div class="section-title">Giảng viên phụ trách</div>
+    <div class="teacher-card">
+      <div class="avatar">[NV]</div>
+      <div class="teacher-info">
+        <h2>[Họ và tên giảng viên]</h2>
+        <div class="role">[Chức vụ / Bộ môn]</div>
+        <div class="contact">📞 [Số điện thoại] · ✉️ [Email]</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TRANG THIẾT BỊ -->
+  <div class="section">
+    <div class="section-title">Trang thiết bị</div>
+    <table class="equipment-table">
+      <thead>
+        <tr>
+          <th>Tên thiết bị</th>
+          <th style="text-align:right">Số lượng</th>
+          <th style="text-align:center">Tình trạng</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Bàn học sinh</td>
+          <td class="qty">20</td>
+          <td class="status"><span class="badge ok">Tốt</span></td>
+        </tr>
+        <tr>
+          <td>Ghế học sinh</td>
+          <td class="qty">40</td>
+          <td class="status"><span class="badge ok">Tốt</span></td>
+        </tr>
+        <tr>
+          <td>Bàn giáo viên</td>
+          <td class="qty">1</td>
+          <td class="status"><span class="badge ok">Tốt</span></td>
+        </tr>
+        <tr>
+          <td>Bảng viết</td>
+          <td class="qty">1</td>
+          <td class="status"><span class="badge ok">Tốt</span></td>
+        </tr>
+        <tr>
+          <td>Máy chiếu</td>
+          <td class="qty">1</td>
+          <td class="status"><span class="badge ok">Tốt</span></td>
+        </tr>
+        <tr>
+          <td>Quạt trần</td>
+          <td class="qty">4</td>
+          <td class="status"><span class="badge ok">Tốt</span></td>
+        </tr>
+        <tr>
+          <td>Đèn LED</td>
+          <td class="qty">8</td>
+          <td class="status"><span class="badge ok">Tốt</span></td>
+        </tr>
+        <tr>
+          <td>Điều hòa</td>
+          <td class="qty">2</td>
+          <td class="status"><span class="badge warn">Cần kiểm tra</span></td>
+        </tr>
+        <!-- Thêm dòng mới ở đây nếu cần -->
+      </tbody>
+    </table>
+
+    <div class="total-row">
+      <span>Tổng số thiết bị</span>
+      <span class="total-num">77</span>
+    </div>
+  </div>
+
+  <!-- SƠ ĐỒ BỐ TRÍ -->
+  <div class="section">
+    <div class="section-title">Sơ đồ bố trí lớp học</div>
+
+    <!-- Sơ đồ SVG: bàn ghế 5 hàng x 4 cột, bảng và bàn GV phía trên -->
+    <svg class="layout-svg" viewBox="0 0 600 480" xmlns="http://www.w3.org/2000/svg">
+      <!-- Tường phòng -->
+      <rect x="20" y="20" width="560" height="440" fill="none" stroke="#1a1f2e" stroke-width="3" rx="4"/>
+
+      <!-- Cửa ra vào -->
+      <rect x="40" y="445" width="80" height="15" fill="#c8362f" opacity="0.8"/>
+      <text x="80" y="476" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#1a1f2e">CỬA RA VÀO</text>
+
+      <!-- Bảng -->
+      <rect x="150" y="40" width="300" height="20" fill="#1a1f2e"/>
+      <text x="300" y="80" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#1a1f2e" font-weight="600">BẢNG</text>
+
+      <!-- Bàn giáo viên -->
+      <rect x="240" y="100" width="120" height="35" fill="#e8b4a8" stroke="#1a1f2e" stroke-width="1.5" rx="3"/>
+      <text x="300" y="123" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#1a1f2e" font-weight="600">BÀN GV</text>
+
+      <!-- Bàn học sinh 5 hàng x 4 dãy -->
+      <g fill="white" stroke="#1a1f2e" stroke-width="1.5">
+        <!-- Hàng 1 -->
+        <rect x="80"  y="170" width="100" height="35" rx="3"/>
+        <rect x="200" y="170" width="100" height="35" rx="3"/>
+        <rect x="320" y="170" width="100" height="35" rx="3"/>
+        <rect x="440" y="170" width="100" height="35" rx="3"/>
+        <!-- Hàng 2 -->
+        <rect x="80"  y="220" width="100" height="35" rx="3"/>
+        <rect x="200" y="220" width="100" height="35" rx="3"/>
+        <rect x="320" y="220" width="100" height="35" rx="3"/>
+        <rect x="440" y="220" width="100" height="35" rx="3"/>
+        <!-- Hàng 3 -->
+        <rect x="80"  y="270" width="100" height="35" rx="3"/>
+        <rect x="200" y="270" width="100" height="35" rx="3"/>
+        <rect x="320" y="270" width="100" height="35" rx="3"/>
+        <rect x="440" y="270" width="100" height="35" rx="3"/>
+        <!-- Hàng 4 -->
+        <rect x="80"  y="320" width="100" height="35" rx="3"/>
+        <rect x="200" y="320" width="100" height="35" rx="3"/>
+        <rect x="320" y="320" width="100" height="35" rx="3"/>
+        <rect x="440" y="320" width="100" height="35" rx="3"/>
+        <!-- Hàng 5 -->
+        <rect x="80"  y="370" width="100" height="35" rx="3"/>
+        <rect x="200" y="370" width="100" height="35" rx="3"/>
+        <rect x="320" y="370" width="100" height="35" rx="3"/>
+        <rect x="440" y="370" width="100" height="35" rx="3"/>
+      </g>
+
+      <!-- Mũi tên chỉ hướng -->
+      <text x="560" y="240" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#6b6358" transform="rotate(90 560 240)">CỬA SỔ</text>
+    </svg>
+
+    <div class="layout-legend">
+      <div class="legend-item">
+        <div class="legend-box" style="background:#1a1f2e"></div>
+        <span>Bảng viết</span>
+      </div>
+      <div class="legend-item">
+        <div class="legend-box" style="background:#e8b4a8"></div>
+        <span>Bàn giáo viên</span>
+      </div>
+      <div class="legend-item">
+        <div class="legend-box" style="background:white"></div>
+        <span>Bàn học sinh (20 bàn)</span>
+      </div>
+      <div class="legend-item">
+        <div class="legend-box" style="background:#c8362f"></div>
+        <span>Cửa ra vào</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="update-note">
+    Cập nhật: [NGÀY/THÁNG/NĂM] · Phụ trách: [TÊN GV]
+  </div>
+
+</div>
+</body>
+</html>

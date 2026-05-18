@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>5S - Danh sách phòng học</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Be+Vietnam+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0f1419;
+    --paper: #f4f1ea;
+    --accent: #c8362f;
+    --accent-soft: #e8b4a8;
+    --line: #1a1f2e;
+    --muted: #6b6358;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Be Vietnam Pro', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    min-height: 100vh;
+    padding: 2rem 1.5rem 4rem;
+    background-image:
+      radial-gradient(circle at 20% 10%, rgba(200,54,47,0.04) 0%, transparent 40%),
+      radial-gradient(circle at 80% 90%, rgba(15,20,25,0.05) 0%, transparent 40%);
+  }
+  .container { max-width: 1100px; margin: 0 auto; }
+
+  header {
+    border-bottom: 2px solid var(--line);
+    padding-bottom: 1.5rem;
+    margin-bottom: 2.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+  .brand {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-weight: 800;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+  }
+  .brand span {
+    color: var(--accent);
+    font-style: italic;
+  }
+  .subtitle {
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: var(--muted);
+    text-align: right;
+  }
+  .subtitle strong { color: var(--ink); display: block; font-size: 1.1rem; letter-spacing: 0.05em; margin-top: 0.25rem; }
+
+  .intro {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 1.5rem 2rem;
+    border-radius: 4px;
+    margin-bottom: 2.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+  }
+  .intro-icon {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: 3rem;
+    font-weight: 800;
+    color: var(--accent-soft);
+    line-height: 1;
+  }
+  .intro-text { flex: 1; min-width: 220px; }
+  .intro-text p { font-size: 0.95rem; line-height: 1.6; opacity: 0.9; }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 1rem;
+  }
+  .room {
+    background: white;
+    border: 1.5px solid var(--line);
+    border-radius: 4px;
+    padding: 1.25rem;
+    text-decoration: none;
+    color: var(--ink);
+    transition: all 0.25s ease;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .room::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 4px; height: 100%;
+    background: var(--accent);
+    transform: scaleY(0);
+    transform-origin: top;
+    transition: transform 0.25s ease;
+  }
+  .room:hover {
+    transform: translate(-3px, -3px);
+    box-shadow: 6px 6px 0 var(--line);
+  }
+  .room:hover::before { transform: scaleY(1); }
+
+  .room-num {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+  .room-name {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1;
+  }
+  .room-meta {
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin-top: 0.25rem;
+  }
+  .room-arrow {
+    margin-top: 0.5rem;
+    font-size: 1.2rem;
+    color: var(--accent);
+    align-self: flex-end;
+  }
+
+  footer {
+    margin-top: 3rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgba(15,20,25,0.15);
+    text-align: center;
+    font-size: 0.8rem;
+    color: var(--muted);
+    letter-spacing: 0.05em;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <header>
+    <h1 class="brand">5<span>S</span><br>Phòng học</h1>
+    <div class="subtitle">
+      Hệ thống quản lý
+      <strong>TRƯỜNG [TÊN TRƯỜNG]</strong>
+    </div>
+  </header>
+
+  <section class="intro">
+    <div class="intro-icon">→</div>
+    <div class="intro-text">
+      <p>Chọn phòng bên dưới để xem thông tin giảng viên phụ trách, danh mục trang thiết bị và sơ đồ bố trí lớp học.</p>
+    </div>
+  </section>
+
+  <div class="grid">
+    <!-- ⚠️ CHỈNH SỬA TÊN PHÒNG VÀ LINK BÊN DƯỚI -->
+    <a class="room" href="phong-01.html">
+      <span class="room-num">Phòng 01</span>
+      <span class="room-name">A101</span>
+      <span class="room-meta">Tầng 1 – Khu A</span>
+      <span class="room-arrow">↗</span>
+    </a>
+
+    <a class="room" href="phong-02.html">
+      <span class="room-num">Phòng 02</span>
+      <span class="room-name">A102</span>
+      <span class="room-meta">Tầng 1 – Khu A</span>
+      <span class="room-arrow">↗</span>
+    </a>
+
+    <a class="room" href="phong-03.html">
+      <span class="room-num">Phòng 03</span>
+      <span class="room-name">A103</span>
+      <span class="room-meta">Tầng 1 – Khu A</span>
+      <span class="room-arrow">↗</span>
+    </a>
+
+    <a class="room" href="phong-04.html">
+      <span class="room-num">Phòng 04</span>
+      <span class="room-name">A104</span>
+      <span class="room-meta">Tầng 1 – Khu A</span>
+      <span class="room-arrow">↗</span>
+    </a>
+
+    <a class="room" href="phong-05.html">
+      <span class="room-num">Phòng 05</span>
+      <span class="room-name">A201</span>
+      <span class="room-meta">Tầng 2 – Khu A</span>
+      <span class="room-arrow">↗</span>
+    </a>
+
+    <a class="room" href="phong-06.html">
+      <span class="room-num">Phòng 06</span>
+      <span class="room-name">A202</span>
+      <span class="room-meta">Tầng 2 – Khu A</span>
+      <span class="room-arrow">↗</span>
+    </a>
+
+    <a class="room" href="phong-07.html">
+      <span class="room-num">Phòng 07</span>
+      <span class="room-name">A203</span>
+      <span class="room-meta">Tầng 2 – Khu A</span>
+      <span class="room-arrow">↗</span>
+    </a>
+
+    <a class="room" href="phong-08.html">
+      <span class="room-num">Phòng 08</span>
+      <span class="room-name">A204</span>
+      <span class="room-meta">Tầng 2 – Khu A</span>
+      <span class="room-arrow">↗</span>
+    </a>
+
+    <a class="room" href="phong-09.html">
+      <span class="room-num">Phòng 09</span>
+      <span class="room-name">B101</span>
+      <span class="room-meta">Tầng 1 – Khu B</span>
+      <span class="room-arrow">↗</span>
+    </a>
+
+    <a class="room" href="phong-10.html">
+      <span class="room-num">Phòng 10</span>
+      <span class="room-name">B102</span>
+      <span class="room-meta">Tầng 1 – Khu B</span>
+      <span class="room-arrow">↗</span>
+    </a>
+
+    <a class="room" href="phong-11.html">
+      <span class="room-num">Phòng 11</span>
+      <span class="room-name">B103</span>
+      <span class="room-meta">Tầng 1 – Khu B</span>
+      <span class="room-arrow">↗</span>
+    </a>
+
+    <a class="room" href="phong-12.html">
+      <span class="room-num">Phòng 12</span>
+      <span class="room-name">B104</span>
+      <span class="room-meta">Tầng 1 – Khu B</span>
+      <span class="room-arrow">↗</span>
+    </a>
+
+    <a class="room" href="phong-13.html">
+      <span class="room-num">Phòng 13</span>
+      <span class="room-name">B201</span>
+      <span class="room-meta">Tầng 2 – Khu B</span>
+      <span class="room-arrow">↗</span>
+    </a>
+
+    <a class="room" href="phong-14.html">
+      <span class="room-num">Phòng 14</span>
+      <span class="room-name">B202</span>
+      <span class="room-meta">Tầng 2 – Khu B</span>
+      <span class="room-arrow">↗</span>
+    </a>
+
+    <a class="room" href="phong-15.html">
+      <span class="room-num">Phòng 15</span>
+      <span class="room-name">B203</span>
+      <span class="room-meta">Tầng 2 – Khu B</span>
+      <span class="room-arrow">↗</span>
+    </a>
+
+    <a class="room" href="phong-16.html">
+      <span class="room-num">Phòng 16</span>
+      <span class="room-name">B204</span>
+      <span class="room-meta">Tầng 2 – Khu B</span>
+      <span class="room-arrow">↗</span>
+    </a>
+  </div>
+
+  <footer>
+    Cập nhật lần cuối: [NGÀY/THÁNG/NĂM] · Quản lý 5S Trường
+  </footer>
+
+</div>
+</body>
+</html>
